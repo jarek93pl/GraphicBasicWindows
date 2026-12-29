@@ -29,11 +29,8 @@
         private void InitializeComponent()
         {
             pictureBox1 = new PictureBox();
-            checkBox1 = new CheckBox();
-            pictureBox2 = new PictureBox();
             panel1 = new Panel();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)pictureBox2).BeginInit();
             panel1.SuspendLayout();
             SuspendLayout();
             // 
@@ -46,32 +43,10 @@
             pictureBox1.TabIndex = 0;
             pictureBox1.TabStop = false;
             // 
-            // checkBox1
-            // 
-            checkBox1.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            checkBox1.AutoSize = true;
-            checkBox1.Location = new Point(12, 1062);
-            checkBox1.Name = "checkBox1";
-            checkBox1.Size = new Size(90, 29);
-            checkBox1.TabIndex = 1;
-            checkBox1.Text = "source";
-            checkBox1.UseVisualStyleBackColor = true;
-            checkBox1.CheckedChanged += checkBox1_CheckedChanged;
-            // 
-            // pictureBox2
-            // 
-            pictureBox2.Location = new Point(0, 0);
-            pictureBox2.Name = "pictureBox2";
-            pictureBox2.Size = new Size(1592, 1041);
-            pictureBox2.SizeMode = PictureBoxSizeMode.StretchImage;
-            pictureBox2.TabIndex = 2;
-            pictureBox2.TabStop = false;
-            // 
             // panel1
             // 
             panel1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             panel1.AutoScroll = true;
-            panel1.Controls.Add(pictureBox2);
             panel1.Controls.Add(pictureBox1);
             panel1.Location = new Point(12, 12);
             panel1.Name = "panel1";
@@ -85,21 +60,16 @@
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1619, 1098);
             Controls.Add(panel1);
-            Controls.Add(checkBox1);
             Name = "Form1";
             Text = "Powershell graphic window";
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
-            ((System.ComponentModel.ISupportInitialize)pictureBox2).EndInit();
             panel1.ResumeLayout(false);
             ResumeLayout(false);
-            PerformLayout();
         }
 
         #endregion
 
         private PictureBox pictureBox1;
-        private CheckBox checkBox1;
-        private PictureBox pictureBox2;
         private Panel panel1;
     }
 }

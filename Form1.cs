@@ -4,10 +4,12 @@ namespace GraphicBasicWindows
 {
     public partial class Form1 : Form
     {
+        Bitmap imageMainView;
+        Bitmap[] layer = new Bitmap[2];
         public Form1()
         {
             InitializeComponent();
-            this.DoubleBuffered = true;
+            //this.DoubleBuffered = true;
         }
         public Size ImagesSize
         {
@@ -17,35 +19,51 @@ namespace GraphicBasicWindows
                 float scaler = pastX / value.Width;
 
                 pictureBox1.Size = value;
-                pictureBox2.Size = value;
                 panel1.VerticalScroll.Value = (int)(panel1.VerticalScroll.Value / scaler);
                 panel1.HorizontalScroll.Value = (int)(panel1.HorizontalScroll.Value / scaler);
             }
         }
-        public PictureBox MainImage { get => pictureBox1; }
+        public Bitmap this[int index]
+        {
+            get { return layer[index]; }
+            set { layer[index] = value; CheckSize(index); }
+        }
+
+        private void CheckSize(int i)
+        {
+            if (imageMainView.Size != layer[i].Size)
+            {
+                MessageBox.Show("size images are difrent", "wrong data", MessageBoxButtons.OK, MessageBoxIcon.Error);
+
+                Close();
+
+            }
+        }
+
+        public void DrawAllLayer()
+        {
+            using (Graphics graphics = Graphics.FromImage(imageMainView))
+            {
+                for (int i = 0; i < layer.Length; i++)
+                {
+                    if (layer[i] != null)
+                    {
+                        graphics.DrawImage(layer[i], Point.Empty);
+                    }
+                }
+            }
+            pictureBox1.Refresh();
+        }
+
         public Form1(Action<Form1> action, Bitmap source)
         {
             InitializeComponent();
-            pictureBox2.Size = source.Size;
             pictureBox1.Size = source.Size;
-            pictureBox2.Image = source;
-            checkBox1_CheckedChanged(this, EventArgs.Empty);
+            imageMainView = (Bitmap)source.Clone();
+            pictureBox1.Image = imageMainView;
             action(this);
         }
 
-        private void checkBox1_CheckedChanged(object sender, EventArgs e)
-        {
-            if (checkBox1.Checked)
-            {
-                pictureBox1.Visible = false;
-                pictureBox2.Visible = true;
-            }
-            else
-            {
-                pictureBox1.Visible = true;
-                pictureBox2.Visible = false;
-            }
-        }
 
         private void panel1_Scroll(object sender, ScrollEventArgs e)
         {

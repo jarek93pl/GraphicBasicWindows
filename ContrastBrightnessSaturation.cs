@@ -34,11 +34,10 @@ namespace GraphicBasicWindows
         {
             Form1 = picture;
             InitializeComponent();
-            Picture = picture.MainImage;
             Source = source;
             Copy = new Bitmap(source);
+            Form1[0] = Copy;
             SourceorginalSize = sourceOrginalSize;
-            picture.MainImage.Image = Copy;
             lockedSource = Source.LockBits(new Rectangle(0, 0, Copy.Width, Copy.Height), System.Drawing.Imaging.ImageLockMode.ReadOnly, PixelFormat.Format24bppRgb);
             long avgt = 0;
             GraphicProcesingForConstImage.ComputeAvg(Copy, lockedSource, out imageR, out imageG, out imageB, out imageAvg, ref avgt);
@@ -102,7 +101,7 @@ namespace GraphicBasicWindows
                 String.Format($"setcolor;{saturation:0.00};{exposytion:0.00};{contrast:0.00};{temperature:0};{tinta:0} ")
 
                     };
-            Picture.Refresh();
+            Form1.DrawAllLayer();
 
 
         }
