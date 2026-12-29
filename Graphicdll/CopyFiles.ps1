@@ -1,2 +1,0 @@
-﻿Copy-Item -Destination "E:\OneDrive\Pulpit\Apki\GraphicBasicWindows\Graphicdll" -Path "E:\OneDrive\Pulpit\Apki\Graphicdll\GraphicProcesing.cs"
-Copy-Item -Destination "E:\OneDrive\Pulpit\Apki\GraphicBasicWindows\Graphicdll" -Path "E:\OneDrive\Pulpit\Apki\Graphicdll\Resolution.cs"
