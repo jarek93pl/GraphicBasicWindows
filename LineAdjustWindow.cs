@@ -33,27 +33,31 @@ namespace GraphicBasicWindows
 
         private void LineAdjustWindow_Load(object sender, EventArgs e)
         {
+            string path = null;
             const string NameSource = "CutedSourceMozaic.png";
             if (File.Exists(NameSource))
             {
-                sourceImage = (Bitmap)Bitmap.FromFile(NameSource);
+                path = NameSource;
             }
             else
             {
                 if (openFileDialog1.ShowDialog() == DialogResult.OK)
                 {
-                    sourceImage = (Bitmap)Bitmap.FromFile(openFileDialog1.FileName);
-                    sizeImage = sourceImage.Size;
-                    bitmap1 = new Bitmap(sizeImage.Width, sizeImage.Height);
-                    b0locked = sourceImage.LockBits(new Rectangle(Point.Empty, sizeImage), System.Drawing.Imaging.ImageLockMode.ReadOnly, System.Drawing.Imaging.PixelFormat.Format32bppArgb);
-                    form1[1] = bitmap1;
-                    LineTicknes_ValueChanged(this, EventArgs.Empty);
+                    path = openFileDialog1.FileName;
                 }
                 else
                 {
                     Close();
+                    return;
                 }
             }
+
+            sourceImage = (Bitmap)Bitmap.FromFile(path);
+            sizeImage = sourceImage.Size;
+            bitmap1 = new Bitmap(sizeImage.Width, sizeImage.Height);
+            b0locked = sourceImage.LockBits(new Rectangle(Point.Empty, sizeImage), System.Drawing.Imaging.ImageLockMode.ReadOnly, System.Drawing.Imaging.PixelFormat.Format32bppArgb);
+            form1[1] = bitmap1;
+            LineTicknes_ValueChanged(this, EventArgs.Empty);
         }
         void LoadParameters(out float minTransapercy, out int size)
         {

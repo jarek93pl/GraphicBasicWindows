@@ -69,5 +69,13 @@ namespace GraphicBasicWindows
         {
 
         }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            if (saveFileDialog1.ShowDialog() == DialogResult.OK)
+            {
+                imageMainView.Save(saveFileDialog1.FileName);
+            }
+        }
     }
 }

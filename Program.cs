@@ -12,6 +12,10 @@ namespace GraphicBasicWindows
         [STAThread]
         static void Main(string[] args)
         {
+            for (int i = 0; i < args.Length; i++)
+            {
+                Console.WriteLine($"parameter {i} {args[i]}");
+            }
             var culture = new CultureInfo("en-US");
             CultureInfo.DefaultThreadCurrentCulture = culture;
             CultureInfo.DefaultThreadCurrentUICulture = culture;

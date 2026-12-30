@@ -30,13 +30,15 @@
         {
             pictureBox1 = new PictureBox();
             panel1 = new Panel();
+            saveFileDialog1 = new SaveFileDialog();
+            button1 = new Button();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             panel1.SuspendLayout();
             SuspendLayout();
             // 
             // pictureBox1
             // 
-            pictureBox1.Location = new Point(0, 0);
+            pictureBox1.Location = new Point(3, 0);
             pictureBox1.Name = "pictureBox1";
             pictureBox1.Size = new Size(1592, 1041);
             pictureBox1.SizeMode = PictureBoxSizeMode.StretchImage;
@@ -54,11 +56,27 @@
             panel1.TabIndex = 3;
             panel1.Scroll += panel1_Scroll;
             // 
+            // saveFileDialog1
+            // 
+            saveFileDialog1.Filter = "PNG files (*.png)|*.png|All files (*.*)|*.*\"";
+            // 
+            // button1
+            // 
+            button1.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            button1.Location = new Point(17, 1060);
+            button1.Name = "button1";
+            button1.Size = new Size(112, 34);
+            button1.TabIndex = 4;
+            button1.Text = "Save";
+            button1.UseVisualStyleBackColor = true;
+            button1.Click += button1_Click;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1619, 1098);
+            Controls.Add(button1);
             Controls.Add(panel1);
             Name = "Form1";
             Text = "Powershell graphic window";
@@ -71,5 +89,7 @@
 
         private PictureBox pictureBox1;
         private Panel panel1;
+        private SaveFileDialog saveFileDialog1;
+        private Button button1;
     }
 }
